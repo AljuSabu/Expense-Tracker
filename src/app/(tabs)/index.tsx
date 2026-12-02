@@ -1,42 +1,25 @@
 import { View, Text, FlatList, Pressable, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import { Expense } from "../../types/expense";
-
-const DUMMY_EXPENSES: Expense[] = [
-  {
-    id: "1",
-    title: "Groceries",
-    amount: 1250,
-    category: "Food",
-    date: "2026-11-28",
-  },
-  {
-    id: "2",
-    title: "Auto fare",
-    amount: 120,
-    category: "Transport",
-    date: "2026-11-29",
-  },
-  {
-    id: "3",
-    title: "Netflix",
-    amount: 649,
-    category: "Entertainment",
-    date: "2026-11-29",
-  },
-  {
-    id: "4",
-    title: "Electricity bill",
-    amount: 1800,
-    category: "Bills",
-    date: "2026-11-30",
-  },
-];
+import { Alert } from "react-native";
+import { useExpenses } from "@/context/ExpensesContext";
 
 export default function ExpensesScreen() {
   const router = useRouter();
 
-  const total = DUMMY_EXPENSES.reduce((sum, e) => sum + e.amount, 0);
+  const { expenses, deleteExpense } = useExpenses();
+
+  const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+
+  const confirmDelete = (id: string, title: string) => {
+    Alert.alert("Delete expense", `Remove "${title}"?`, [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => deleteExpense(id),
+      },
+    ]);
+  };
 
   return (
     <View style={styles.container}>
@@ -46,14 +29,17 @@ export default function ExpensesScreen() {
       </View>
 
       <FlatList
-        data={DUMMY_EXPENSES}
+        data={expenses}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         ListEmptyComponent={
           <Text style={styles.empty}>No expenses yet. Add your first one!</Text>
         }
         renderItem={({ item }) => (
-          <View style={styles.row}>
+          <Pressable
+            style={styles.row}
+            onLongPress={() => confirmDelete(item.id, item.title)}
+          >
             <View>
               <Text style={styles.rowTitle}>{item.title}</Text>
               <Text style={styles.rowMeta}>
@@ -61,7 +47,7 @@ export default function ExpensesScreen() {
               </Text>
             </View>
             <Text style={styles.rowAmount}>₹{item.amount.toFixed(2)}</Text>
-          </View>
+          </Pressable>
         )}
       />
 
