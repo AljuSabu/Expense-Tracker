@@ -14,6 +14,7 @@ type ExpensesContextType = {
   expenses: Expense[];
   isLoaded: boolean;
   addExpense: (data: Omit<Expense, "id">) => void;
+  updateExpense: (id: string, data: Omit<Expense, "id">) => void;
   deleteExpense: (id: string) => void;
 };
 
@@ -55,13 +56,17 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
     setExpenses((prev) => [newExpense, ...prev]);
   };
 
+  const updateExpense = (id: string, data: Omit<Expense, "id">) => {
+    setExpenses((prev) => prev.map((e) => (e.id === id ? { ...data, id } : e)));
+  };
+
   const deleteExpense = (id: string) => {
     setExpenses((prev) => prev.filter((e) => e.id !== id));
   };
 
   return (
     <ExpensesContext.Provider
-      value={{ expenses, isLoaded, addExpense, deleteExpense }}
+      value={{ expenses, isLoaded, addExpense, updateExpense, deleteExpense }}
     >
       {children}
     </ExpensesContext.Provider>

@@ -46,6 +46,9 @@ export default function ExpensesScreen() {
         renderItem={({ item }) => (
           <Pressable
             style={styles.row}
+            onPress={() =>
+              router.push({ pathname: "/edit/[id]", params: { id: item.id } })
+            }
             onLongPress={() => confirmDelete(item.id, item.title)}
           >
             <View>

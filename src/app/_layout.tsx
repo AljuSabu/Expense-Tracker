@@ -7,8 +7,8 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
-          name="add"
-          options={{ presentation: "modal", title: "Add Expense" }}
+          name="edit/[id]"
+          options={{ presentation: "modal", title: "Edit Expense" }}
         />
       </Stack>
     </ExpensesProvider>
