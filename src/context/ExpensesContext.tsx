@@ -8,11 +8,25 @@ type ExpensesContextType = {
 };
 
 const INITIAL_EXPENSES: Expense[] = [
-  { id: "1", title: "Groceries", amount: 1250, category: "Food", date: "2026-11-28" },
-  { id: "2", title: "Auto fare", amount: 120, category: "Transport", date: "2026-11-29" },
+  {
+    id: "1",
+    title: "Groceries",
+    amount: 1250,
+    category: "Food",
+    date: "2026-11-28",
+  },
+  {
+    id: "2",
+    title: "Auto fare",
+    amount: 120,
+    category: "Transport",
+    date: "2026-11-29",
+  },
 ];
 
-const ExpensesContext = createContext<ExpensesContextType | undefined>(undefined);
+const ExpensesContext = createContext<ExpensesContextType | undefined>(
+  undefined,
+);
 
 export function ExpensesProvider({ children }: { children: ReactNode }) {
   const [expenses, setExpenses] = useState<Expense[]>(INITIAL_EXPENSES);

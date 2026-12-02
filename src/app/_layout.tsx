@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { ExpensesProvider } from "../context/ExpensesContext";
+import { ExpensesProvider } from "@/context/ExpensesContext";
 
 export default function RootLayout() {
   return (
