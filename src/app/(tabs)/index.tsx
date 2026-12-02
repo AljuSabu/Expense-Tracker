@@ -1,12 +1,12 @@
 import { View, Text, FlatList, Pressable, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import { Alert } from "react-native";
+import { Alert, ActivityIndicator } from "react-native";
 import { useExpenses } from "@/context/ExpensesContext";
 
 export default function ExpensesScreen() {
   const router = useRouter();
 
-  const { expenses, deleteExpense } = useExpenses();
+  const { expenses, isLoaded, deleteExpense } = useExpenses();
 
   const total = expenses.reduce((sum, e) => sum + e.amount, 0);
 
@@ -20,6 +20,14 @@ export default function ExpensesScreen() {
       },
     ]);
   };
+
+  if (!isLoaded) {
+    return (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>

@@ -1,35 +1,54 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Expense } from "../types/expense";
+
+const STORAGE_KEY = "expenses:v1";
 
 type ExpensesContextType = {
   expenses: Expense[];
+  isLoaded: boolean;
   addExpense: (data: Omit<Expense, "id">) => void;
   deleteExpense: (id: string) => void;
 };
-
-const INITIAL_EXPENSES: Expense[] = [
-  {
-    id: "1",
-    title: "Groceries",
-    amount: 1250,
-    category: "Food",
-    date: "2026-11-28",
-  },
-  {
-    id: "2",
-    title: "Auto fare",
-    amount: 120,
-    category: "Transport",
-    date: "2026-11-29",
-  },
-];
 
 const ExpensesContext = createContext<ExpensesContextType | undefined>(
   undefined,
 );
 
 export function ExpensesProvider({ children }: { children: ReactNode }) {
-  const [expenses, setExpenses] = useState<Expense[]>(INITIAL_EXPENSES);
+  const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  //Load saved expenses once, when the app starts
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const json = await AsyncStorage.getItem(STORAGE_KEY);
+        if (json) {
+          setExpenses(JSON.parse(json));
+        }
+      } catch (e) {
+        console.warn("Failed to load expenses", e);
+      } finally {
+        setIsLoaded(true);
+      }
+    };
+    load();
+  }, []);
+
+  //Save whenever expenses change (but only after the first load finishes)
+  useEffect(() => {
+    if (!isLoaded) return;
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(expenses)).catch((e) =>
+      console.warn("Failed to save expenses", e),
+    );
+  }, [expenses, isLoaded]);
 
   const addExpense = (data: Omit<Expense, "id">) => {
     const newExpense: Expense = { ...data, id: Date.now().toString() };
@@ -41,7 +60,9 @@ export function ExpensesProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <ExpensesContext.Provider value={{ expenses, addExpense, deleteExpense }}>
+    <ExpensesContext.Provider
+      value={{ expenses, isLoaded, addExpense, deleteExpense }}
+    >
       {children}
     </ExpensesContext.Provider>
   );
