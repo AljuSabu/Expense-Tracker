@@ -11,16 +11,8 @@ import {
   Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { useExpenses } from "../context/ExpensesContext";
-
-const CATEGORIES = [
-  "Food",
-  "Transport",
-  "Entertainment",
-  "Bills",
-  "Shopping",
-  "Other",
-];
+import { useExpenses } from "@/context/ExpensesContext";
+import { CATEGORIES } from "@/constants/categories";
 
 // Build today's date in the phone's local time as "YYYY-MM-DD"
 function todayLocal() {

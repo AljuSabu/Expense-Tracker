@@ -6,7 +6,7 @@ import {
   ReactNode,
 } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Expense } from "../types/expense";
+import { Expense } from "@/types/expense";
 
 const STORAGE_KEY = "expenses:v1";
 
