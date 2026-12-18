@@ -1,6 +1,12 @@
-import { View, Text, FlatList, Pressable, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  FlatList,
+  Pressable,
+  Alert,
+  ActivityIndicator,
+} from "react-native";
 import { useRouter } from "expo-router";
-import { Alert, ActivityIndicator } from "react-native";
 import { useExpenses } from "@/context/ExpensesContext";
 
 export default function ExpensesScreen() {
@@ -23,85 +29,58 @@ export default function ExpensesScreen() {
 
   if (!isLoaded) {
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+      <View className="flex-1 items-center justify-center">
         <ActivityIndicator size="large" />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.summary}>
-        <Text style={styles.summaryLabel}>Total spent</Text>
-        <Text style={styles.summaryAmount}>₹{total.toFixed(2)}</Text>
+    <View className="flex-1 bg-background">
+      <View className="bg-primary p-6 items-center">
+        <Text className="text-primary-tint text-sm">Total spent</Text>
+        <Text className="text-white text-[32px] font-bold">
+          ₹{total.toFixed(2)}
+        </Text>
       </View>
 
       <FlatList
         data={expenses}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
+        contentContainerClassName="p-4 gap-2.5"
         ListEmptyComponent={
-          <Text style={styles.empty}>No expenses yet. Add your first one!</Text>
+          <Text className="text-center mt-10 text-muted">
+            No expenses yet. Add your first one!
+          </Text>
         }
         renderItem={({ item }) => (
           <Pressable
-            style={styles.row}
+            className="bg-white rounded-xl p-4 flex-row justify-between items-center"
             onPress={() =>
               router.push({ pathname: "/edit/[id]", params: { id: item.id } })
             }
             onLongPress={() => confirmDelete(item.id, item.title)}
           >
             <View>
-              <Text style={styles.rowTitle}>{item.title}</Text>
-              <Text style={styles.rowMeta}>
+              <Text className="text-base font-semibold">{item.title}</Text>
+              <Text className="text-[13px] text-muted mt-0.5">
                 {item.category} · {item.date}
               </Text>
             </View>
-            <Text style={styles.rowAmount}>₹{item.amount.toFixed(2)}</Text>
+            <Text className="text-base font-bold">
+              ₹{item.amount.toFixed(2)}
+            </Text>
           </Pressable>
         )}
       />
 
-      <Pressable style={styles.fab} onPress={() => router.push("/add")}>
-        <Text style={styles.fabText}>+</Text>
+      <Pressable
+        className="absolute right-5 bottom-5 w-14 h-14 rounded-full bg-primary items-center justify-center"
+        style={{ elevation: 4 }}
+        onPress={() => router.push("/add")}
+      >
+        <Text className="text-white text-[28px] leading-[30px]">+</Text>
       </Pressable>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#f3f4f6" },
-  summary: {
-    backgroundColor: "#2563eb",
-    padding: 24,
-    alignItems: "center",
-  },
-  summaryLabel: { color: "#dbeafe", fontSize: 14 },
-  summaryAmount: { color: "white", fontSize: 32, fontWeight: "bold" },
-  list: { padding: 16, gap: 10 },
-  empty: { textAlign: "center", marginTop: 40, color: "#6b7280" },
-  row: {
-    backgroundColor: "white",
-    borderRadius: 12,
-    padding: 16,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  rowTitle: { fontSize: 16, fontWeight: "600" },
-  rowMeta: { fontSize: 13, color: "#6b7280", marginTop: 2 },
-  rowAmount: { fontSize: 16, fontWeight: "bold" },
-  fab: {
-    position: "absolute",
-    right: 20,
-    bottom: 20,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: "#2563eb",
-    alignItems: "center",
-    justifyContent: "center",
-    elevation: 4,
-  },
-  fabText: { color: "white", fontSize: 28, lineHeight: 30 },
-});

@@ -1,3 +1,4 @@
+import "../../global.css";
 import { Stack } from "expo-router";
 import { ExpensesProvider } from "@/context/ExpensesContext";
 
