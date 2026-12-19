@@ -12,8 +12,10 @@ export default function EditScreen() {
 
   if (!expense) {
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-        <Text>Expense not found.</Text>
+      <View className="flex-1 items-center justify-center bg-gray-100 dark:bg-gray-900">
+        <Text className="text-gray-900 dark:text-gray-100">
+          Expense not found.
+        </Text>
       </View>
     );
   }

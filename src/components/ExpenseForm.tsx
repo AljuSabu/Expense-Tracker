@@ -4,11 +4,11 @@ import {
   Text,
   TextInput,
   Pressable,
-  StyleSheet,
   Alert,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  useColorScheme,
 } from "react-native";
 import { CATEGORIES } from "@/constants/categories";
 import { Expense } from "@/types/expense";
@@ -34,6 +34,9 @@ export default function ExpenseForm({
     initialValues?.category ?? CATEGORIES[0],
   );
 
+  const scheme = useColorScheme();
+  const placeholderColor = scheme === "dark" ? "#9ca3af" : "#6b7280";
+
   const handleSubmit = () => {
     const parsedAmount = parseFloat(amount);
 
@@ -51,43 +54,54 @@ export default function ExpenseForm({
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1 }}
+      className="flex-1 bg-gray-100 dark:bg-gray-900"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.container}
+        contentContainerClassName="p-5"
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.label}>Title</Text>
+        <Text className="mb-1.5 mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+          Title
+        </Text>
         <TextInput
-          style={styles.input}
+          className="rounded-[10px] border border-gray-300 bg-white p-3 text-base text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
           placeholder="e.g. Lunch"
+          placeholderTextColor={placeholderColor}
           value={title}
           onChangeText={setTitle}
         />
 
-        <Text style={styles.label}>Amount (₹)</Text>
+        <Text className="mb-1.5 mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+          Amount (₹)
+        </Text>
         <TextInput
-          style={styles.input}
+          className="rounded-[10px] border border-gray-300 bg-white p-3 text-base text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
           placeholder="0.00"
+          placeholderTextColor={placeholderColor}
           keyboardType="decimal-pad"
           value={amount}
           onChangeText={setAmount}
         />
 
-        <Text style={styles.label}>Category</Text>
-        <View style={styles.chips}>
+        <Text className="mb-1.5 mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+          Category
+        </Text>
+        <View className="flex-row flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <Pressable
               key={c}
               onPress={() => setCategory(c)}
-              style={[styles.chip, category === c && styles.chipActive]}
+              className={`rounded-full px-3.5 py-2 ${
+                category === c ? "bg-blue-600" : "bg-gray-200 dark:bg-gray-700"
+              }`}
             >
               <Text
-                style={[
-                  styles.chipText,
-                  category === c && styles.chipTextActive,
-                ]}
+                className={
+                  category === c
+                    ? "font-semibold text-white"
+                    : "text-gray-700 dark:text-gray-200"
+                }
               >
                 {c}
               </Text>
@@ -95,41 +109,13 @@ export default function ExpenseForm({
           ))}
         </View>
 
-        <Pressable style={styles.saveButton} onPress={handleSubmit}>
-          <Text style={styles.saveText}>{submitLabel}</Text>
+        <Pressable
+          className="mt-7 items-center rounded-xl bg-blue-600 p-4"
+          onPress={handleSubmit}
+        >
+          <Text className="text-base font-bold text-white">{submitLabel}</Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { padding: 20 },
-  label: { fontSize: 14, fontWeight: "600", marginBottom: 6, marginTop: 16 },
-  input: {
-    backgroundColor: "white",
-    borderWidth: 1,
-    borderColor: "#d1d5db",
-    borderRadius: 10,
-    padding: 12,
-    fontSize: 16,
-  },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: {
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: 20,
-    backgroundColor: "#e5e7eb",
-  },
-  chipActive: { backgroundColor: "#2563eb" },
-  chipText: { color: "#374151" },
-  chipTextActive: { color: "white", fontWeight: "600" },
-  saveButton: {
-    backgroundColor: "#2563eb",
-    padding: 16,
-    borderRadius: 12,
-    alignItems: "center",
-    marginTop: 28,
-  },
-  saveText: { color: "white", fontSize: 16, fontWeight: "bold" },
-});
