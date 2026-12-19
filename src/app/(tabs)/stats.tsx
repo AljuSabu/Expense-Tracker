@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
+import { View, Text, ScrollView, Pressable } from "react-native";
 import { useExpenses } from "@/context/ExpensesContext";
 import { CATEGORY_COLORS } from "@/constants/categories";
 
@@ -38,19 +38,22 @@ export default function StatsScreen() {
   }, [expenses, range]);
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.toggle}>
+    <ScrollView contentContainerClassName="grow bg-gray-100 p-4 dark:bg-gray-900">
+      <View className="mb-4 flex-row rounded-[10px] bg-gray-200 p-1 dark:bg-gray-800">
         {(["month", "all"] as Range[]).map((r) => (
           <Pressable
             key={r}
             onPress={() => setRange(r)}
-            style={[styles.toggleBtn, range === r && styles.toggleBtnActive]}
+            className={`flex-1 items-center rounded-lg py-2 ${
+              range === r ? "bg-white dark:bg-gray-700" : ""
+            }`}
           >
             <Text
-              style={[
-                styles.toggleText,
-                range === r && styles.toggleTextActive,
-              ]}
+              className={
+                range === r
+                  ? "font-bold text-gray-900 dark:text-white"
+                  : "font-medium text-gray-500 dark:text-gray-400"
+              }
             >
               {r === "month" ? "This month" : "All time"}
             </Text>
@@ -58,31 +61,35 @@ export default function StatsScreen() {
         ))}
       </View>
 
-      <View style={styles.totalCard}>
-        <Text style={styles.totalLabel}>Total spent</Text>
-        <Text style={styles.totalAmount}>₹{total.toFixed(2)}</Text>
+      <View className="mb-5 items-center rounded-[14px] bg-blue-600 p-5">
+        <Text className="text-sm text-blue-100">Total spent</Text>
+        <Text className="text-3xl font-bold text-white">
+          ₹{total.toFixed(2)}
+        </Text>
       </View>
 
       {rows.length === 0 ? (
-        <Text style={styles.empty}>No expenses in this period.</Text>
+        <Text className="mt-8 text-center text-gray-500 dark:text-gray-400">
+          No expenses in this period.
+        </Text>
       ) : (
         rows.map((row) => {
           const percent = (row.amount / total) * 100;
           const color = CATEGORY_COLORS[row.category] ?? "#6b7280";
           return (
-            <View key={row.category} style={styles.barBlock}>
-              <View style={styles.barHeader}>
-                <Text style={styles.barLabel}>{row.category}</Text>
-                <Text style={styles.barValue}>
+            <View key={row.category} className="mb-4">
+              <View className="mb-1.5 flex-row justify-between">
+                <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">
+                  {row.category}
+                </Text>
+                <Text className="text-sm text-gray-600 dark:text-gray-300">
                   ₹{row.amount.toFixed(2)} · {Math.round(percent)}%
                 </Text>
               </View>
-              <View style={styles.track}>
+              <View className="h-3 overflow-hidden rounded-md bg-gray-200 dark:bg-gray-700">
                 <View
-                  style={[
-                    styles.fill,
-                    { width: `${percent}%`, backgroundColor: color },
-                  ]}
+                  className="h-full rounded-md"
+                  style={{ width: `${percent}%`, backgroundColor: color }}
                 />
               </View>
             </View>
@@ -92,48 +99,3 @@ export default function StatsScreen() {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { padding: 16, backgroundColor: "#f3f4f6", flexGrow: 1 },
-  toggle: {
-    flexDirection: "row",
-    backgroundColor: "#e5e7eb",
-    borderRadius: 10,
-    padding: 4,
-    marginBottom: 16,
-  },
-  toggleBtn: {
-    flex: 1,
-    paddingVertical: 8,
-    alignItems: "center",
-    borderRadius: 8,
-  },
-  toggleBtnActive: { backgroundColor: "white" },
-  toggleText: { color: "#6b7280", fontWeight: "500" },
-  toggleTextActive: { color: "#111827", fontWeight: "700" },
-  totalCard: {
-    backgroundColor: "#2563eb",
-    borderRadius: 14,
-    padding: 20,
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  totalLabel: { color: "#dbeafe", fontSize: 14 },
-  totalAmount: { color: "white", fontSize: 30, fontWeight: "bold" },
-  empty: { textAlign: "center", color: "#6b7280", marginTop: 30 },
-  barBlock: { marginBottom: 16 },
-  barHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 6,
-  },
-  barLabel: { fontSize: 15, fontWeight: "600" },
-  barValue: { fontSize: 14, color: "#4b5563" },
-  track: {
-    height: 12,
-    backgroundColor: "#e5e7eb",
-    borderRadius: 6,
-    overflow: "hidden",
-  },
-  fill: { height: "100%", borderRadius: 6 },
-});
