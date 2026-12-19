@@ -29,14 +29,14 @@ export default function ExpensesScreen() {
 
   if (!isLoaded) {
     return (
-      <View className="flex-1 items-center justify-center">
+      <View className="flex-1 items-center justify-center bg-background dark:bg-gray-900">
         <ActivityIndicator size="large" />
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-background dark:bg-gray-900">
       <View className="bg-primary p-6 items-center">
         <Text className="text-primary-tint text-sm">Total spent</Text>
         <Text className="text-white text-[32px] font-bold">
@@ -49,25 +49,27 @@ export default function ExpensesScreen() {
         keyExtractor={(item) => item.id}
         contentContainerClassName="p-4 gap-2.5"
         ListEmptyComponent={
-          <Text className="text-center mt-10 text-muted">
+          <Text className="text-center mt-10 text-muted dark:text-gray-400">
             No expenses yet. Add your first one!
           </Text>
         }
         renderItem={({ item }) => (
           <Pressable
-            className="bg-white rounded-xl p-4 flex-row justify-between items-center"
+            className="bg-white dark:bg-gray-800 rounded-xl p-4 flex-row justify-between items-center"
             onPress={() =>
               router.push({ pathname: "/edit/[id]", params: { id: item.id } })
             }
             onLongPress={() => confirmDelete(item.id, item.title)}
           >
             <View>
-              <Text className="text-base font-semibold">{item.title}</Text>
-              <Text className="text-[13px] text-muted mt-0.5">
+              <Text className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                {item.title}
+              </Text>
+              <Text className="text-[13px] text-muted dark:text-gray-400 mt-0.5">
                 {item.category} · {item.date}
               </Text>
             </View>
-            <Text className="text-base font-bold">
+            <Text className="text-base font-bold text-gray-900 dark:text-gray-100">
               ₹{item.amount.toFixed(2)}
             </Text>
           </Pressable>
