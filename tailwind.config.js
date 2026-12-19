@@ -6,8 +6,12 @@ module.exports = {
     extend: {
       colors: {
         primary: { DEFAULT: "#2563eb", tint: "#dbeafe" },
-        background: "#f3f4f6",
-        muted: "#6b7280",
+        background: "rgb(var(--color-background) / <alpha-value>)",
+        card: "rgb(var(--color-card) / <alpha-value>)",
+        foreground: "rgb(var(--color-foreground) / <alpha-value>)",
+        muted: "rgb(var(--color-muted) / <alpha-value>)",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        border: "rgb(var(--color-border) / <alpha-value>)",
       },
     },
   },
