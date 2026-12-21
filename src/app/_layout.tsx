@@ -1,4 +1,6 @@
 import "../../global.css";
+import { useEffect } from "react";
+import * as SystemUI from "expo-system-ui";
 import { Stack, ThemeProvider, DarkTheme, DefaultTheme } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useColorScheme } from "react-native";
@@ -30,6 +32,10 @@ const DarkAppTheme = {
 
 export default function RootLayout() {
   const scheme = useColorScheme();
+
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(scheme === "dark" ? "#111827" : "#f3f4f6");
+  }, [scheme]);
 
   return (
     <ExpensesProvider>
