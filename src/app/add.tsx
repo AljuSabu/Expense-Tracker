@@ -1,14 +1,7 @@
 import { useRouter } from "expo-router";
 import ExpenseForm from "@/components/ExpenseForm";
 import { useExpenses } from "@/context/ExpensesContext";
-
-// Today's date in the phone's local time as "YYYY-MM-DD"
-function todayLocal() {
-  const d = new Date();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${d.getFullYear()}-${month}-${day}`;
-}
+import { todayLocal } from "@/utils/date";
 
 export default function AddScreen() {
   const router = useRouter();

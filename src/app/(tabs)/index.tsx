@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { useRouter } from "expo-router";
+import { formatDate } from "@/utils/date";
 import { useExpenses } from "@/context/ExpensesContext";
 
 export default function ExpensesScreen() {
@@ -66,7 +67,7 @@ export default function ExpensesScreen() {
                 {item.title}
               </Text>
               <Text className="text-[13px] text-muted mt-0.5">
-                {item.category} · {item.date}
+                {item.category} · {formatDate(item.date)}
               </Text>
             </View>
             <Text className="text-base font-bold text-foreground">
