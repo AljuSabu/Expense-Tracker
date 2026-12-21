@@ -38,21 +38,21 @@ export default function StatsScreen() {
   }, [expenses, range]);
 
   return (
-    <ScrollView contentContainerClassName="grow bg-gray-100 p-4 dark:bg-gray-900">
-      <View className="mb-4 flex-row rounded-[10px] bg-gray-200 p-1 dark:bg-gray-800">
+    <ScrollView contentContainerClassName="grow bg-background p-4">
+      <View className="mb-4 flex-row rounded-[10px] bg-surface p-1">
         {(["month", "all"] as Range[]).map((r) => (
           <Pressable
             key={r}
             onPress={() => setRange(r)}
             className={`flex-1 items-center rounded-lg py-2 ${
-              range === r ? "bg-white dark:bg-gray-700" : ""
+              range === r ? "bg-card" : ""
             }`}
           >
             <Text
               className={
                 range === r
-                  ? "font-bold text-gray-900 dark:text-white"
-                  : "font-medium text-gray-500 dark:text-gray-400"
+                  ? "font-bold text-foreground"
+                  : "font-medium text-muted"
               }
             >
               {r === "month" ? "This month" : "All time"}
@@ -61,15 +61,15 @@ export default function StatsScreen() {
         ))}
       </View>
 
-      <View className="mb-5 items-center rounded-[14px] bg-blue-600 p-5">
-        <Text className="text-sm text-blue-100">Total spent</Text>
+      <View className="mb-5 items-center rounded-[14px] bg-primary p-5">
+        <Text className="text-sm text-primary-tint">Total spent</Text>
         <Text className="text-3xl font-bold text-white">
           ₹{total.toFixed(2)}
         </Text>
       </View>
 
       {rows.length === 0 ? (
-        <Text className="mt-8 text-center text-gray-500 dark:text-gray-400">
+        <Text className="mt-8 text-center text-muted">
           No expenses in this period.
         </Text>
       ) : (
@@ -79,14 +79,14 @@ export default function StatsScreen() {
           return (
             <View key={row.category} className="mb-4">
               <View className="mb-1.5 flex-row justify-between">
-                <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">
+                <Text className="text-[15px] font-semibold text-foreground">
                   {row.category}
                 </Text>
-                <Text className="text-sm text-gray-600 dark:text-gray-300">
+                <Text className="text-sm text-muted">
                   ₹{row.amount.toFixed(2)} · {Math.round(percent)}%
                 </Text>
               </View>
-              <View className="h-3 overflow-hidden rounded-md bg-gray-200 dark:bg-gray-700">
+              <View className="h-3 overflow-hidden rounded-md bg-surface">
                 <View
                   className="h-full rounded-md"
                   style={{ width: `${percent}%`, backgroundColor: color }}

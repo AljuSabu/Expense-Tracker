@@ -54,29 +54,29 @@ export default function ExpenseForm({
 
   return (
     <KeyboardAvoidingView
-      className="flex-1 bg-gray-100 dark:bg-gray-900"
+      className="flex-1 bg-background"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
         contentContainerClassName="p-5"
         keyboardShouldPersistTaps="handled"
       >
-        <Text className="mb-1.5 mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+        <Text className="mb-1.5 mt-4 text-sm font-semibold text-foreground">
           Title
         </Text>
         <TextInput
-          className="rounded-[10px] border border-gray-300 bg-white p-3 text-base text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+          className="rounded-[10px] border border-border bg-card p-3 text-base text-foreground"
           placeholder="e.g. Lunch"
           placeholderTextColor={placeholderColor}
           value={title}
           onChangeText={setTitle}
         />
 
-        <Text className="mb-1.5 mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+        <Text className="mb-1.5 mt-4 text-sm font-semibold text-foreground">
           Amount (₹)
         </Text>
         <TextInput
-          className="rounded-[10px] border border-gray-300 bg-white p-3 text-base text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+          className="rounded-[10px] border border-border bg-card p-3 text-base text-foreground"
           placeholder="0.00"
           placeholderTextColor={placeholderColor}
           keyboardType="decimal-pad"
@@ -84,7 +84,7 @@ export default function ExpenseForm({
           onChangeText={setAmount}
         />
 
-        <Text className="mb-1.5 mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+        <Text className="mb-1.5 mt-4 text-sm font-semibold text-foreground">
           Category
         </Text>
         <View className="flex-row flex-wrap gap-2">
@@ -93,14 +93,14 @@ export default function ExpenseForm({
               key={c}
               onPress={() => setCategory(c)}
               className={`rounded-full px-3.5 py-2 ${
-                category === c ? "bg-blue-600" : "bg-gray-200 dark:bg-gray-700"
+                category === c ? "bg-primary" : "bg-surface"
               }`}
             >
               <Text
                 className={
                   category === c
                     ? "font-semibold text-white"
-                    : "text-gray-700 dark:text-gray-200"
+                    : "text-foreground"
                 }
               >
                 {c}
@@ -110,7 +110,7 @@ export default function ExpenseForm({
         </View>
 
         <Pressable
-          className="mt-7 items-center rounded-xl bg-blue-600 p-4"
+          className="mt-7 items-center rounded-xl bg-primary p-4"
           onPress={handleSubmit}
         >
           <Text className="text-base font-bold text-white">{submitLabel}</Text>
