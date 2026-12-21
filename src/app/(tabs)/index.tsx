@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { formatDate } from "@/utils/date";
+import { formatAmount } from "@/utils/format";
 import { useExpenses } from "@/context/ExpensesContext";
 
 export default function ExpensesScreen() {
@@ -41,7 +42,7 @@ export default function ExpensesScreen() {
       <View className="bg-primary p-6 items-center">
         <Text className="text-primary-tint text-sm">Total spent</Text>
         <Text className="text-white text-[32px] font-bold">
-          ₹{total.toFixed(2)}
+          {formatAmount(total)}
         </Text>
       </View>
 
@@ -71,7 +72,7 @@ export default function ExpensesScreen() {
               </Text>
             </View>
             <Text className="text-base font-bold text-foreground">
-              ₹{item.amount.toFixed(2)}
+              {formatAmount(item.amount)}
             </Text>
           </Pressable>
         )}

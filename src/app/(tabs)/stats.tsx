@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
+import { formatAmount } from "@/utils/format";
 import { useExpenses } from "@/context/ExpensesContext";
 import { CATEGORY_COLORS } from "@/constants/categories";
 
@@ -64,7 +65,7 @@ export default function StatsScreen() {
       <View className="mb-5 items-center rounded-[14px] bg-primary p-5">
         <Text className="text-sm text-primary-tint">Total spent</Text>
         <Text className="text-3xl font-bold text-white">
-          ₹{total.toFixed(2)}
+          {formatAmount(total)}
         </Text>
       </View>
 
@@ -83,7 +84,7 @@ export default function StatsScreen() {
                   {row.category}
                 </Text>
                 <Text className="text-sm text-muted">
-                  ₹{row.amount.toFixed(2)} · {Math.round(percent)}%
+                  {formatAmount(row.amount)} · {Math.round(percent)}%
                 </Text>
               </View>
               <View className="h-3 overflow-hidden rounded-md bg-surface">
