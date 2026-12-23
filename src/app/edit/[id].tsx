@@ -1,12 +1,13 @@
-import { View, Text } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { View, Text, Pressable, Alert } from "react-native";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import ExpenseForm from "@/components/ExpenseForm";
 import { useExpenses } from "@/context/ExpensesContext";
 
 export default function EditScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { expenses, updateExpense } = useExpenses();
+  const { expenses, updateExpense, deleteExpense } = useExpenses();
 
   const expense = expenses.find((e) => e.id === id);
 
@@ -18,18 +19,43 @@ export default function EditScreen() {
     );
   }
 
+  const confirmDelete = () => {
+    Alert.alert("Delete expense", `Remove "${expense.title}"?`, [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => {
+          deleteExpense(expense.id);
+          router.back();
+        },
+      },
+    ]);
+  };
+
   return (
-    <ExpenseForm
-      submitLabel="Update expense"
-      initialValues={{
-        title: expense.title,
-        amount: expense.amount,
-        category: expense.category,
-      }}
-      onSubmit={(values) => {
-        updateExpense(expense.id, { ...values, date: expense.date });
-        router.back();
-      }}
-    />
+    <>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Pressable onPress={confirmDelete} hitSlop={12}>
+              <Ionicons name="trash-outline" size={22} color="#ef4444" />
+            </Pressable>
+          ),
+        }}
+      />
+      <ExpenseForm
+        submitLabel="Update expense"
+        initialValues={{
+          title: expense.title,
+          amount: expense.amount,
+          category: expense.category,
+        }}
+        onSubmit={(values) => {
+          updateExpense(expense.id, { ...values, date: expense.date });
+          router.back();
+        }}
+      />
+    </>
   );
 }
