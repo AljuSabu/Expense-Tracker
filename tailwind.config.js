@@ -1,17 +1,26 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
       colors: {
-        primary: { DEFAULT: "#2563eb", tint: "#dbeafe" },
-        background: "rgb(var(--color-background) / <alpha-value>)",
-        card: "rgb(var(--color-card) / <alpha-value>)",
-        foreground: "rgb(var(--color-foreground) / <alpha-value>)",
-        muted: "rgb(var(--color-muted) / <alpha-value>)",
-        surface: "rgb(var(--color-surface) / <alpha-value>)",
-        border: "rgb(var(--color-border) / <alpha-value>)",
+        background: token("background"),
+        card: token("card"),
+        surface: token("surface"),
+        foreground: token("foreground"),
+        muted: token("muted"),
+        border: token("border"),
+        primary: {
+          DEFAULT: token("primary"),
+          tint: token("primary-tint"),
+          foreground: token("primary-foreground"),
+        },
+        success: { DEFAULT: token("success"), tint: token("success-tint") },
+        warning: { DEFAULT: token("warning"), tint: token("warning-tint") },
+        danger: { DEFAULT: token("danger"), tint: token("danger-tint") },
       },
     },
   },

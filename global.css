@@ -3,21 +3,43 @@
 @tailwind utilities;
 
 :root {
-  --color-background: 243 244 246; /* gray-100 */
+  --color-background: 246 247 249; /* #F6F7F9 */
   --color-card: 255 255 255;
-  --color-foreground: 17 24 39; /* gray-900 */
-  --color-muted: 107 114 128; /* gray-500 */
-  --color-surface: 229 231 235; /* gray-200: tracks, inactive chips */
-  --color-border: 209 213 219; /* gray-300 */
+  --color-surface: 238 241 244; /* #EEF1F4: inputs, chips, tracks */
+  --color-foreground: 17 24 32; /* #111820 */
+  --color-muted: 90 101 114; /* #5A6572 */
+  --color-border: 221 226 232; /* #DDE2E8 */
+
+  --color-primary: 15 118 110; /* #0F766E teal */
+  --color-primary-tint: 230 244 242; /* #E6F4F2 */
+  --color-primary-foreground: 255 255 255; /* text on primary */
+
+  --color-success: 18 109 52; /* #126D34 */
+  --color-success-tint: 232 245 237;
+  --color-warning: 154 67 6; /* #9A4306 */
+  --color-warning-tint: 254 243 226;
+  --color-danger: 190 18 60; /* #BE123C */
+  --color-danger-tint: 252 232 238;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: 17 24 39; /* gray-900 */
-    --color-card: 31 41 55; /* gray-800 */
-    --color-foreground: 243 244 246; /* gray-100 */
-    --color-muted: 156 163 175; /* gray-400 */
-    --color-surface: 55 65 81; /* gray-700 */
-    --color-border: 75 85 99; /* gray-600 */
+    --color-background: 14 17 22; /* #0E1116 */
+    --color-card: 22 27 34; /* #161B22 */
+    --color-surface: 31 38 48; /* #1F2630 */
+    --color-foreground: 240 243 246; /* #F0F3F6 */
+    --color-muted: 148 163 178; /* #94A3B2 */
+    --color-border: 42 50 61; /* #2A323D */
+
+    --color-primary: 45 212 191; /* #2DD4BF bright teal */
+    --color-primary-tint: 25 53 56;
+    --color-primary-foreground: 6 32 29; /* dark text on bright teal */
+
+    --color-success: 74 222 128; /* #4ADE80 */
+    --color-success-tint: 29 54 47;
+    --color-warning: 251 191 36; /* #FBBF24 */
+    --color-warning-tint: 54 50 34;
+    --color-danger: 251 113 133; /* #FB7185 */
+    --color-danger-tint: 54 39 48;
   }
 }
