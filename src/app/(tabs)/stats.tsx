@@ -63,8 +63,10 @@ export default function StatsScreen() {
       </View>
 
       <View className="mb-5 items-center rounded-[14px] bg-primary p-5">
-        <Text className="text-sm text-primary-tint">Total spent</Text>
-        <Text className="text-3xl font-bold text-white">
+        <Text className="text-sm text-primary-foreground opacity-80">
+          Total spent
+        </Text>
+        <Text className="text-3xl font-bold text-primary-foreground">
           {formatAmount(total)}
         </Text>
       </View>

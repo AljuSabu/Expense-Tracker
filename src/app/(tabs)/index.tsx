@@ -40,8 +40,10 @@ export default function ExpensesScreen() {
   return (
     <View className="flex-1 bg-background">
       <View className="bg-primary p-6 items-center">
-        <Text className="text-primary-tint text-sm">Total spent</Text>
-        <Text className="text-white text-[32px] font-bold">
+        <Text className="text-primary-foreground opacity-80 text-sm">
+          Total spent
+        </Text>
+        <Text className="	text-primary-foreground text-[32px] font-bold">
           {formatAmount(total)}
         </Text>
       </View>
@@ -83,7 +85,9 @@ export default function ExpensesScreen() {
         style={{ elevation: 4 }}
         onPress={() => router.push("/add")}
       >
-        <Text className="text-white text-[28px] leading-[30px]">+</Text>
+        <Text className="text-primary-foreground text-[28px] leading-[30px]">
+          +
+        </Text>
       </Pressable>
     </View>
   );

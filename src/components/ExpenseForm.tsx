@@ -99,7 +99,7 @@ export default function ExpenseForm({
               <Text
                 className={
                   category === c
-                    ? "font-semibold text-white"
+                    ? "font-semibold text-primary-foreground"
                     : "text-foreground"
                 }
               >
@@ -113,7 +113,9 @@ export default function ExpenseForm({
           className="mt-7 items-center rounded-xl bg-primary p-4"
           onPress={handleSubmit}
         >
-          <Text className="text-base font-bold text-white">{submitLabel}</Text>
+          <Text className="text-base font-bold text-primary-foreground">
+            {submitLabel}
+          </Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
